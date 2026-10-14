@@ -27,13 +27,7 @@ void initResponseBuffer();
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 
-	// восстановление нормальной работы вывода MISO
-	GPIO_InitTypeDef GPIO_InitStruct = {0};
-    GPIO_InitStruct.Pin = GPIO_PIN_14;
-    GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull = GPIO_NOPULL;
-    GPIO_InitStruct.Speed =  GPIO_SPEED_FREQ_HIGH;
-    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+	hspi2.Instance->CR1 &= ~SPI_CR1_SSI;
 
     // Мастер опустил CS
 	if (HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12) == GPIO_PIN_RESET) {
@@ -48,11 +42,7 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 		HAL_SPI_TransmitReceive_IT(&hspi2, spi_tx_ptr, spi_rx_ptr, FRAME_LEN);
     }  else {
 
-       	// сброс MISO в HiZ
-		GPIO_InitTypeDef GPIO_InitStruct = {0};
-		GPIO_InitStruct.Pin = GPIO_PIN_14;
-		GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
-		HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+    	hspi2.Instance->CR1 |= SPI_CR1_SSI;
     }
 }
 
@@ -66,6 +56,7 @@ void initSPIConnection() {
 	switchBuffer(spi_state);
 	fillBuffer(dummy_frame, 0xAA);
 	initResponseBuffer();
+	hspi2.Instance->CR1 |= SPI_CR1_SSI;
 };
 
 void resetSPIConnection() {
