@@ -12,7 +12,11 @@
 #include "w25q_spi.h"
 #include "sensor_utils.h"
 
+#include "stm32f1xx_hal.h"
+
 #define LIMIT_FLASH_PAGE_NUM 65536
+
+extern UART_HandleTypeDef huart1;
 //#define TEST_VER
 
 extern w25_info_t  w25_info;
@@ -90,6 +94,19 @@ void sendInitCTRL();
 void sendRxCompleteCTRL();
 /* реализация функций */
 
+void sendDebugAnswer(const char *type) {
+	char str[30 + FRAME_LEN * 3];
+	int offset = sprintf(str, "[%s]: ", type);
+
+	for (int i = 0; i < FRAME_LEN; i++) {
+	    offset += sprintf(str + offset, "%02X ", response[i]);
+	}
+
+	offset += sprintf(str + offset, "\r\n");
+	HAL_UART_Transmit(&huart1, (uint8_t*)str, offset, 1000);
+
+}
+
 /* Вычисляет количество готовых байт данных измерения в пределах одной страницы флеш-памяти
  * и обновляет соответствующее поле структуры */
 void updateNumAvailableMeasData() {
@@ -159,6 +176,9 @@ void fillDataFrame() {
 
 	// сигнализируем модулю приема/передачи SPI о том, что ответ готов
 	response_ready = true;
+
+	sendDebugAnswer("DATA");
+
 };
 
 void fillDataField() {

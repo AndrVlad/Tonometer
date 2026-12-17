@@ -93,8 +93,8 @@ void TM_Cycle() {
 			break;
 		}
 		if (TMS == TMS_DEFLATING) {
-			HAL_UART_Transmit(&huart1, (uint8_t*)&lastMainPressure, 2, 100);
-			HAL_UART_Transmit(&huart1, (uint8_t*)&pulsePressure, 2, 100);
+			//HAL_UART_Transmit(&huart1, (uint8_t*)&lastMainPressure, 2, 100);
+			//HAL_UART_Transmit(&huart1, (uint8_t*)&pulsePressure, 2, 100);
 		}
 	}
 	newValue = 0;
@@ -144,6 +144,12 @@ void beginDeflating() {
 	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_SOLENOID, GPIO_PIN_SET);
 }
 
+void uart_send_u32_text(uint32_t value) {
+    char buf[16];
+    int len = snprintf(buf, sizeof(buf), "%010lu\r\n", (unsigned long)value);
+    HAL_UART_Transmit(&huart1, (uint8_t*)buf, len, 1000);
+}
+
 int32_t APNormalized;
 void beginFinishing() {
 
@@ -160,6 +166,8 @@ void beginFinishing() {
 		APNormalized |= (currentAP.systolic);
 		APNormalized |= (currentAP.diastolic << 8);
 		writeDataToFlash(APNormalized);
+		uart_send_u32_text(APNormalized);
+
 	}
 
 	TMS = TMS_NONE;
@@ -204,5 +212,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 //		HAL_ADC_Start_IT(&hadc2);
 	}
 }
+
+
 
 #endif

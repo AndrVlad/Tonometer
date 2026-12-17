@@ -9,9 +9,10 @@
 ../Core/Inc/tonometer_logic.h:77:6:TM_Cycle	8	static
 ../Core/Inc/tonometer_logic.h:103:6:beginPumping	8	static
 ../Core/Inc/tonometer_logic.h:128:6:beginDeflating	8	static
-../Core/Inc/tonometer_logic.h:148:6:beginFinishing	8	static
-../Core/Inc/tonometer_logic.h:177:6:HAL_ADC_ConvCpltCallback	16	static
-../Core/Inc/tonometer_logic.h:190:6:HAL_TIM_PeriodElapsedCallback	16	static
+../Core/Inc/tonometer_logic.h:147:6:uart_send_u32_text	40	static
+../Core/Inc/tonometer_logic.h:154:6:beginFinishing	8	static
+../Core/Inc/tonometer_logic.h:185:6:HAL_ADC_ConvCpltCallback	16	static
+../Core/Inc/tonometer_logic.h:198:6:HAL_TIM_PeriodElapsedCallback	16	static
 ../Core/Src/main.c:90:6:writeDataToFlash	16	static
 ../Core/Src/main.c:115:5:main	8	static
 ../Core/Src/main.c:189:6:SystemClock_Config	88	static
