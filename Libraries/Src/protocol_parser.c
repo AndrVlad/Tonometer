@@ -402,7 +402,11 @@ void parserFSM() {
 			// анализ полученной команды
 			switch (safe_command_frame[2]) {
 			case CMD_GET_MEASURE:
-				fillDataFrame();
+				if (read.num_ready_bytes != 0) {
+					fillDataFrame();
+				} else {
+					sendPreviousResponse();
+				}
 				break;
 			case CMD_STATUS:
 				// обновление числа готовых для измерения
@@ -431,7 +435,11 @@ void parserFSM() {
 			// анализ полученной команды
 			switch (safe_command_frame[2]) {
 			case CMD_GET_MEASURE:
-				fillDataFrame();
+				if (read.num_ready_bytes != 0) {
+					fillDataFrame();
+				} else {
+					sendPreviousResponse();
+				}
 				break;
 			case CMD_STATUS:
 				// обновление числа готовых для измерения

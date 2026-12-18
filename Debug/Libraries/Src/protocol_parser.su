@@ -7,9 +7,9 @@
 ../Libraries/Src/protocol_parser.c:269:6:sendPreviousResponse	8	static
 ../Libraries/Src/protocol_parser.c:282:6:updateSavedResponse	24	static
 ../Libraries/Src/protocol_parser.c:306:6:parserFSM	8	static
-../Libraries/Src/protocol_parser.c:474:6:checkCRC32	24	static
-../Libraries/Src/protocol_parser.c:491:10:calculateCRC32	24	static
-../Libraries/Src/protocol_parser.c:499:6:sensorInit	8	static
-../Libraries/Src/protocol_parser.c:518:6:sendInitCTRL	4	static
-../Libraries/Src/protocol_parser.c:523:6:sendRxCompleteCTRL	4	static
-../Libraries/Src/protocol_parser.c:529:6:resetFSMProtocol	8	static
+../Libraries/Src/protocol_parser.c:482:6:checkCRC32	24	static
+../Libraries/Src/protocol_parser.c:499:10:calculateCRC32	24	static
+../Libraries/Src/protocol_parser.c:507:6:sensorInit	8	static
+../Libraries/Src/protocol_parser.c:526:6:sendInitCTRL	4	static
+../Libraries/Src/protocol_parser.c:531:6:sendRxCompleteCTRL	4	static
+../Libraries/Src/protocol_parser.c:537:6:resetFSMProtocol	8	static
